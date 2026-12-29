@@ -1,14 +1,20 @@
 {
   "name": "Solana Desk",
   "short_name": "Solana Desk",
-  "description": "Read-only Solana wallet desk with live balances, prices, and activity.",
+  "description": "Read-only Solana trading desk with live balances, charts, and activity.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#07090d",
-  "theme_color": "#07090d",
+  "background_color": "#05070b",
+  "theme_color": "#05070b",
   "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
     {
       "src": "/icon-192.png",
       "sizes": "192x192",

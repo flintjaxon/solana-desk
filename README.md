@@ -1,16 +1,17 @@
 # Solana Desk
 
-Mobile-first iPhone PWA for a **read-only** Solana wallet. No private keys, signing, or API secrets.
+Native-feeling iPhone PWA for a **read-only** Solana wallet. No private keys, signing, or API secrets.
 
 Default wallet: `HuEzrAbJNHo6RSaXFsGfRmVspssfDjr57sUYBichigWP`
 
 ## Features
 
-- Live SOL and SPL / Token-2022 balances from public mainnet RPC, with automatic fallback across public endpoints
-- Live prices, 5m / 1h / 24h change, market cap, and liquidity from DexScreener
-- Open positions with dust hidden under $0.05, expandable DexScreener charts
-- Recent confirmed transactions with Solscan links
-- Auto-refresh every 15 seconds plus manual refresh
+- Portfolio value, free SOL, and a 10 SOL goal tracker with a 1.40 SOL floor
+- Live SPL / Token-2022 positions with PnL pills and DexScreener charts
+- Recent trades with Buy/Sell badges and Solscan links
+- Quick Open for token mints or website bookmarks
+- One-tap Bubblemaps links on positions, trades, and token lookups
+- Bottom tabs: Portfolio, Charts, Activity, Quick Open
 - iPhone Add to Home Screen metadata and install banner
 
 ## Run locally

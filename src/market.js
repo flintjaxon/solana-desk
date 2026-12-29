@@ -1,4 +1,4 @@
-import { DEXSCREENER_TOKENS, WSOL_MINT } from "./config.js";
+import { DEXSCREENER_TOKENS, JUPITER_PRICE, WSOL_MINT } from "./config.js";
 import { isSolanaAddress, safeHttpUrl } from "./format.js";
 
 function chunk(list, size) {
@@ -71,6 +71,30 @@ export async function fetchMarketData(mints) {
     }
   }
 
+  const missing = unique.filter((mint) => !best.get(mint)?.priceUsd);
+  if (missing.length) {
+    try {
+      const response = await fetch(`${JUPITER_PRICE}?ids=${missing.join(",")}`);
+      if (response.ok) {
+        const payload = await response.json();
+        for (const mint of missing) {
+          const row = payload?.[mint];
+          const priceUsd = Number(row?.usdPrice);
+          if (!Number.isFinite(priceUsd)) continue;
+          const current = best.get(mint) || { mint, name: "", symbol: "", dexUrl: `https://dexscreener.com/solana/${mint}` };
+          best.set(mint, {
+            ...current,
+            priceUsd,
+            change24h: Number.isFinite(Number(row.priceChange24h)) ? Number(row.priceChange24h) : current.change24h,
+            liquidityUsd: Number(row.liquidity) || current.liquidityUsd || 0,
+          });
+        }
+      }
+    } catch {
+      // DexScreener remains the primary market source.
+    }
+  }
+
   return best;
 }
 
@@ -84,4 +108,9 @@ export function chartUrl(mint) {
 export function dexPageUrl(mint) {
   if (!isSolanaAddress(mint)) return "https://dexscreener.com/solana";
   return `https://dexscreener.com/solana/${mint}`;
+}
+
+export function bubblemapsUrl(mint) {
+  if (!isSolanaAddress(mint)) return "";
+  return `https://app.bubblemaps.io/sol/token/${mint}`;
 }
