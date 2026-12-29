@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Solana Desk">
+  <rect width="512" height="512" rx="112" fill="#07090d"/>
+  <path d="M118 168c0-10 8-18 18-18h214c16 0 24 19 13 30l-28 28c-4 4-9 6-15 6H136c-10 0-18-8-18-18v-28z" fill="url(#a)"/>
+  <path d="M118 256c0-10 8-18 18-18h214c16 0 24 19 13 30l-28 28c-4 4-9 6-15 6H136c-10 0-18-8-18-18v-28z" fill="url(#b)"/>
+  <path d="M118 344c0-10 8-18 18-18h214c16 0 24 19 13 30l-28 28c-4 4-9 6-15 6H136c-10 0-18-8-18-18v-28z" fill="url(#c)"/>
+  <defs>
+    <linearGradient id="a" x1="118" y1="150" x2="394" y2="214" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#2ee6c5"/><stop offset="1" stop-color="#3aa0ff"/>
+    </linearGradient>
+    <linearGradient id="b" x1="118" y1="238" x2="394" y2="302" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#9b7bff"/><stop offset="1" stop-color="#6d7dff"/>
+    </linearGradient>
+    <linearGradient id="c" x1="118" y1="326" x2="394" y2="390" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#3dff8a"/><stop offset="1" stop-color="#2ee6c5"/>
+    </linearGradient>
+  </defs>
+</svg>
